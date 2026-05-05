@@ -35,4 +35,6 @@ export class Animal {
 
   @CreateDateColumn() createdAt!: Date;
   @UpdateDateColumn() updatedAt!: Date;
+
+  
 }

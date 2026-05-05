@@ -1,6 +1,7 @@
 import { Module }              from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AdoptionRequestsModule } from './adoption-requests/adoption-requests.module';
+import { CloudinaryModule } from './cloudinary/cloudinary.module';
 import { TypeOrmModule }       from '@nestjs/typeorm';
 import { AnimalsModule }       from './animals/animals.module';
 import { LocationsModule }     from './locations/locations.module';
@@ -31,6 +32,7 @@ import { AppService }          from './app.service';
     LocationsModule,
     UsersModule,
     AdoptionRequestsModule,
+    CloudinaryModule,
   ],
   controllers: [AppController],
   providers: [AppService],

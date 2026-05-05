@@ -1,14 +1,22 @@
-import { IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsUUID, IsOptional, IsString } from 'class-validator';
 
 export class CreateAdoptionRequestDto {
-  @IsUUID()
-  userId: string;
+  
+  @ApiProperty({ example: '3fa8...', description: 'UUID del usuario' })
 
   @IsUUID()
-  animalId: string;
+  userId!: string;
 
-  @IsOptional()
-  @IsString()
-  @MaxLength(500)
+  
+  @ApiProperty({ example: '3fa8...', description: 'UUID del animal' })
+
+  @IsUUID()
+  animalId!: string;
+
+  
+  @ApiPropertyOptional({ example: 'Tengo patio grande y experiencia con perros' })
+
+  @IsOptional() @IsString()
   message?: string;
 }

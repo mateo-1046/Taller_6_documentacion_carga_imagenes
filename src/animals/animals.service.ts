@@ -13,9 +13,11 @@ import { User } from '../users/entities/user.entity';
 import { CreateAnimalDto } from './dto/create-animal.dto';
 import { UpdateAnimalDto } from './dto/update-animal.dto';
 import { QueryAnimalsDto } from './dto/query-animals.dto';
+import { CloudinaryService } from 'src/cloudinary/cloudinary.service';
 
 @Injectable()
 export class AnimalsService {
+  
   private readonly logger = new Logger('AnimalsService');
 
   constructor(
@@ -25,7 +27,26 @@ export class AnimalsService {
     private readonly locationRepo: Repository<Location>,
     @InjectRepository(User)
     private readonly userRepo: Repository<User>,
+    private readonly cloudinaryService: CloudinaryService,
   ) {}
+
+  async uploadImagen(id: string, file: Express.Multer.File): Promise<Animal> {
+    // 1. Verificar que el animal existe (lanza 404 si no)
+    await this.findOne(id);
+
+    // 2. Subir el buffer a Cloudinary y recibir la URL
+    const url = await this.cloudinaryService.uploadBuffer(
+      file.buffer,
+      'animales-adopcion',  // carpeta en tu cuenta Cloudinary
+    );
+
+    // 3. Guardar la URL en la columna "imagen"
+    await this.animalRepo.update(id, { imagen: url });
+
+    // 4. Retornar el animal actualizado
+    return this.findOne(id);
+  }
+  
 
   async create(dto: CreateAnimalDto) {
     const { locationId, registeredById, ...rest } = dto;

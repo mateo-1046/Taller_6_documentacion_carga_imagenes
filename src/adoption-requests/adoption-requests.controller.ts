@@ -11,6 +11,7 @@ import {
 import { AdoptionRequestsService } from './adoption-requests.service';
 import { CreateAdoptionRequestDto } from './dto/create-adoption-request.dto';
 import { UpdateAdoptionRequestDto } from './dto/update-adoption-request.dto';
+import { ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
 
 @Controller('adoption-requests')
 export class AdoptionRequestsController {
@@ -18,6 +19,9 @@ export class AdoptionRequestsController {
     private readonly adoptionRequestsService: AdoptionRequestsService,
   ) {}
 
+  @ApiOperation({ summary: 'Crear solicitud de adopción' })
+  @ApiResponse({ status: 201, description: 'Solicitud creada' })
+  @ApiResponse({ status: 409, description: 'Solicitud duplicada o animal ya adoptado' })
   @Post()
   create(@Body() dto: CreateAdoptionRequestDto) {
     return this.adoptionRequestsService.create(dto);
@@ -34,6 +38,9 @@ export class AdoptionRequestsController {
   }
 
   // PATCH :id/status — aprueba o rechaza una solicitud
+  @ApiOperation({ summary: 'Aprobar o rechazar una solicitud' })
+  @ApiParam({ name: 'id', type: String })
+  @ApiResponse({ status: 200, description: 'Estado actualizado' })
   @Patch(':id/status')
   updateStatus(
     @Param('id', ParseUUIDPipe) id: string,
